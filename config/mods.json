@@ -1,0 +1,13 @@
+[
+  {"name": "@CF", "workshop_id": "1559212036", "required": true, "verified": false, "note": "Community Framework, load first"},
+  {"name": "@Dabs Framework", "workshop_id": "2545327648", "required": true, "verified": false, "note": "Expansion dependency"},
+  {"name": "@DayZ-Expansion-Licensed", "workshop_id": "2116157322", "required": true, "verified": false, "note": "Expansion dependency"},
+  {"name": "@DayZ-Expansion-Bundle", "workshop_id": "2572331007", "required": true, "verified": false, "note": "Expansion: market, safe zones, AI, quests, missions, groups, base building, map, vehicles"},
+  {"name": "@VPPAdminTools", "workshop_id": "1828439124", "required": true, "verified": false, "note": "Admin tools"},
+  {"name": "@NoPvP", "workshop_id": "", "required": true, "verified": false, "note": "PvE damage block. Pick a maintained no-PvP mod on the Workshop; may become optional if Expansion settings cover it"},
+  {"name": "@Stalker Anomaly and Detectors", "workshop_id": "3716633669", "required": true, "verified": false, "note": "Ibourbon - anomalies, artifacts, detectors. Check its Required items"},
+  {"name": "@BaseBuildingPlus", "workshop_id": "1710977250", "required": true, "verified": false, "note": "Extra base pieces"},
+  {"name": "@DayZ-Dog", "workshop_id": "", "required": true, "verified": false, "note": "Companion dogs (themed as tamed blind dogs)"},
+  {"name": "@Server_Information_Panel", "workshop_id": "", "required": true, "verified": false, "note": "In-game rules / Discord panel"},
+  {"name": "@XZone STALKER Mutants", "workshop_id": "2525642572", "required": false, "verified": false, "note": "OPTIONAL - test on a private server first, drop if broken on 1.30"}
+]

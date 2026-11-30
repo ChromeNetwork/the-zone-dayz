@@ -128,8 +128,17 @@ def apply_messages(mission: pathlib.Path) -> None:
 
 # Mission patch steps, run in order. Each takes the mission folder.
 MISSION_STEPS = [apply_zones, apply_types, apply_spawns, apply_messages]
+CONFIG = ROOT / "config"
+
+
+def package_config(out_root: pathlib.Path) -> None:
+    from tools.make_launch import make_launch
+    shutil.copyfile(CONFIG / "serverDZ.cfg", out_root / "serverDZ.cfg")
+    make_launch(_read_json(CONFIG / "mods.json"), out_root / "start.bat")
+
+
 # Package steps, run after mission steps. Each takes the package root (out_root).
-PACKAGE_STEPS = []
+PACKAGE_STEPS = [package_config]
 
 
 def build(out_root: pathlib.Path = DEFAULT_OUT) -> pathlib.Path:
