@@ -2,6 +2,7 @@
 import json
 import math
 import pathlib
+import re
 import shutil
 import sys
 
@@ -54,8 +55,79 @@ def apply_zones(mission: pathlib.Path) -> None:
     _write_json(path, data)
 
 
+def _scale(value: int, factor: float) -> int:
+    if value <= 0:
+        return value
+    return max(1, int(value * factor + 0.5))
+
+
+def apply_types(mission: pathlib.Path) -> None:
+    """Scale nominal/min in db/types.xml. Text edits keep vanilla formatting and comments."""
+    path = mission / "db" / "types.xml"
+    text = path.read_text(encoding="utf-8")
+    names = re.findall(r'<type name="([^"]+)">', text)
+    rules = _read_json(PATCHES / "types.json")
+    factors: dict[str, float] = {}
+    for pattern, factor in rules.get("multiply", {}).items():
+        if pattern.endswith("*"):
+            hits = [n for n in names if n.startswith(pattern[:-1])]
+        else:
+            hits = [n for n in names if n == pattern]
+        if not hits:
+            raise ValueError(f"types.json: no class in types.xml matches {pattern!r}")
+        for n in hits:
+            factors[n] = factor
+    fixed = {n: v for n, v in rules.get("set", {}).items()}
+    for n in fixed:
+        if n not in names:
+            raise ValueError(f"types.json: no class in types.xml matches {n!r}")
+
+    def edit(block: re.Match) -> str:
+        name, body = block.group(1), block.group(0)
+        for tag in ("nominal", "min"):
+            if name in fixed and tag in fixed[name]:
+                new = fixed[name][tag]
+            elif name in factors:
+                old = int(re.search(rf"<{tag}>(-?\d+)</{tag}>", body).group(1))
+                new = _scale(old, factors[name])
+            else:
+                continue
+            body = re.sub(rf"<{tag}>-?\d+</{tag}>", f"<{tag}>{new}</{tag}>", body, count=1)
+        return body
+
+    text = re.sub(r'<type name="([^"]+)">.*?</type>', edit, text, flags=re.S)
+    path.write_text(text, encoding="utf-8")
+
+
+SPAWN_EXCLUSION_M = 800
+
+
+def apply_spawns(mission: pathlib.Path) -> None:
+    """Remove player spawn points near the reactor; drop any group left empty."""
+    path = mission / "cfgplayerspawnpoints.xml"
+    text = path.read_text(encoding="utf-8")
+    reactor = load_locations()["reactor"]
+
+    def near(m: re.Match) -> bool:
+        return dist2d((float(m.group(1)), float(m.group(2))), reactor) < SPAWN_EXCLUSION_M
+
+    pos_re = r'[ \t]*<pos x="([-\d.]+)" z="([-\d.]+)"[^>]*/>[ \t]*\r?\n?'
+
+    def edit_group(g: re.Match) -> str:
+        body = re.sub(pos_re, lambda m: "" if near(m) else m.group(0), g.group(0))
+        return body if "<pos " in body else ""
+
+    text = re.sub(r'[ \t]*<group name="[^"]*"[^>]*>.*?</group>[ \t]*\r?\n?', edit_group, text, flags=re.S)
+    text = re.sub(pos_re, lambda m: "" if near(m) else m.group(0), text)
+    path.write_text(text, encoding="utf-8")
+
+
+def apply_messages(mission: pathlib.Path) -> None:
+    shutil.copyfile(PATCHES / "messages.xml", mission / "db" / "messages.xml")
+
+
 # Mission patch steps, run in order. Each takes the mission folder.
-MISSION_STEPS = [apply_zones]
+MISSION_STEPS = [apply_zones, apply_types, apply_spawns, apply_messages]
 # Package steps, run after mission steps. Each takes the package root (out_root).
 PACKAGE_STEPS = []
 
