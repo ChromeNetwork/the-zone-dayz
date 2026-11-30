@@ -25,11 +25,16 @@ python tools/expansion.py merge "<server>/mpmissions/dayzOffline.chernarusplus"
 ```
 
 The merge makes these changes:
-- **SafeZoneSettings.json:** sets `Enabled` to 1 and replaces `CircleZones` with our two zones.
+- **SafeZoneSettings.json:** sets `Enabled` to 1. It replaces any circle within 100 m of our two centres and
+  keeps every other circle, cylinder and polygon zone you have.
   - The Bar, Green Mountain: 3714, 425, 5985, radius 300
   - Rostok, Kumyrna: 8387, 292, 5988, radius 300
 - **AIPatrolSettings.json:** adds 6 patrols. Each one is cloned from Expansion's own generated entry, so every
-  field Expansion expects is present. Running it again replaces our patrols instead of duplicating them.
+  field Expansion expects is present. The merge never clones a wreck or object patrol. It also forces
+  `ObjectClassName` to empty, `Chance` to 1, `RespawnTime` to global and `CanSpawnInContaminatedArea` to 1.
+  Running it again replaces our patrols instead of duplicating them.
+- **AI patrols need the `@DayZ-Expansion-AI` mod.** If `AIPatrolSettings.json` is missing, the merge still does
+  the safe zones and tells you.
 
 | Patrol | Faction | Loadout | AI | Behaviour | Where |
 |---|---|---|---|---|---|
@@ -47,6 +52,10 @@ The bandit start points are vanilla DayZ's own road ambush spots. `Raiders` are 
 - Paste `CircleZones` over the one in `SafeZoneSettings.json` and set `"Enabled": 1`.
 - For each patrol in `AIPatrolSettings.Patrols.json`, copy an existing patrol in `AIPatrolSettings.json`, then
   change its `Name`, `Faction`, `Loadout`, `NumberOfAI`, `Behaviour` and `Waypoints` to ours.
+- Copy a patrol whose `ObjectClassName` is empty. Then set `"ObjectClassName": ""`, `"Chance": 1.0`,
+  `"Persist": 0`, `"RespawnTime": -2`, `"UseRandomWaypointAsStartPoint": 0`, `"Units": []` and
+  `"CanSpawnInContaminatedArea": 1`. Monolith stands inside the radiation zones, so without that last setting they
+  never spawn.
 
 ## Step 3: Monolith loadout (by hand)
 1. In `profiles/ExpansionMod/Loadouts/`, copy `BanditLoadout.json` to `MonolithLoadout.json`.
@@ -58,8 +67,7 @@ Monolith is the main way to get those guns now.
 ## Step 4: Traders
 - Expansion's default Chernarus traders include Green Mountain and Kumyrna. Keep those two as **The Bar** and
   **Rostok**.
-- Any other default trader zone has no safe zone after the merge. Remove it, or add its circle back into
-  `SafeZoneSettings.json`.
+- Other default trader zones keep whatever safe zone Expansion gave them. Remove the ones you don't want.
 - **The Bar** sells all categories and buys artifacts from the anomaly mod. Add the artifact class names from the
   Ibourbon mod's docs to a new market category (wiki: Adding-a-new-Category-to-the-market).
 - **Rostok** sells basics: food, medical, gas mask filters and NBC gear.

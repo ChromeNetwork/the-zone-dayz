@@ -73,7 +73,7 @@ def test_merge_is_idempotent_and_keeps_unknown_fields(tmp_path):
     assert {f.name: f.read_text() for f in settings.iterdir()} == first
     sz = json.loads(first["SafeZoneSettings.json"])
     assert sz["Enabled"] == 1 and sz["m_Version"] == 99 and sz["ActorsPerTick"] == 5
-    assert len(sz["CircleZones"]) == 2
+    assert len(sz["CircleZones"]) == 3   # unrelated [1,2,3] circle kept (review I-6)
     ai = json.loads(first["AIPatrolSettings.json"])
     names = [p["Name"] for p in ai["Patrols"]]
     assert names.count("Monolith-Reactor") == 1 and "Default" in names

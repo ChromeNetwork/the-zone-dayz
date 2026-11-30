@@ -51,6 +51,8 @@ def apply_zones(mission: pathlib.Path) -> None:
         entry["AreaName"] = z["name"]
         entry["Data"]["Pos"] = [x, 0, zz]
         entry["Data"]["Radius"] = z["radius"]
+        entry["Data"]["PosHeight"] = z.get("pos_height", 50)
+        entry["Data"]["NegHeight"] = z.get("neg_height", 50)
         data["Areas"].append(entry)
     _write_json(path, data)
 
@@ -122,30 +124,57 @@ def apply_spawns(mission: pathlib.Path) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _local() -> dict:
+    """Owner's private values (passwords, Discord link). Gitignored; see config/local.example.json."""
+    return _read_json(LOCAL_OVERRIDES) if LOCAL_OVERRIDES.is_file() else {}
+
+
 def apply_messages(mission: pathlib.Path) -> None:
-    shutil.copyfile(PATCHES / "messages.xml", mission / "db" / "messages.xml")
+    from xml.sax.saxutils import escape
+    text = (PATCHES / "messages.xml").read_text(encoding="utf-8")
+    link = _local().get("discord_link")
+    if link:
+        text = text.replace("&lt;DISCORD_LINK&gt;", escape(link))
+    (mission / "db" / "messages.xml").write_text(text, encoding="utf-8")
 
 
 def apply_events(mission: pathlib.Path) -> None:
-    """Remove vanilla event spawn points that would sit inside our safe zones."""
+    """Remove vanilla event spawn points (gas zones, vehicles, crashes...) in or near our safe zones."""
     path = mission / "cfgeventspawns.xml"
     text = path.read_text(encoding="utf-8")
-    for group in _read_json(PATCHES / "expansion.json").get("remove_vanilla_events", []):
+    cfg = _read_json(PATCHES / "expansion.json")
+    locs = load_locations()
+    safes = [locs[z["at"]] for z in cfg["safezones"]]
+    radius = cfg.get("event_clear_radius", 400)
+
+    def near_safe(m: re.Match) -> str:
+        x = re.search(r'\bx="([-\d.]+)"', m.group(0))
+        z = re.search(r'\bz="([-\d.]+)"', m.group(0))
+        if x and z and any(dist2d((float(x.group(1)), float(z.group(1))), s) < radius for s in safes):
+            return ""
+        return m.group(0)
+
+    text = re.sub(r'[ \t]*<pos\b[^>]*/>[ \t]*\r?\n?', near_safe, text)
+    for group in cfg.get("remove_vanilla_events", []):
         pattern = rf'[ \t]*<pos [^>]*group="{re.escape(group)}"[^>]*/>[ \t]*\r?\n?'
-        if not re.search(pattern, text):
-            raise ValueError(f"expansion.json: vanilla event group {group!r} not found")
-        text = re.sub(pattern, "", text)
+        text = re.sub(pattern, "", text)  # may already be gone via event_clear_radius
     path.write_text(text, encoding="utf-8")
 
 
 # Mission patch steps, run in order. Each takes the mission folder.
 MISSION_STEPS = [apply_zones, apply_types, apply_spawns, apply_messages, apply_events]
 CONFIG = ROOT / "config"
+LOCAL_OVERRIDES = CONFIG / "local.json"
 
 
 def package_config(out_root: pathlib.Path) -> None:
     from tools.make_launch import make_launch
-    shutil.copyfile(CONFIG / "serverDZ.cfg", out_root / "serverDZ.cfg")
+    cfg = (CONFIG / "serverDZ.cfg").read_text(encoding="utf-8")
+    for key in ("passwordAdmin", "password"):
+        if key in _local():
+            value = str(_local()[key]).replace('"', "")
+            cfg = re.sub(rf'^({key}\s*=\s*)"[^"]*";', lambda m: f'{m.group(1)}"{value}";', cfg, count=1, flags=re.M)
+    (out_root / "serverDZ.cfg").write_text(cfg, encoding="utf-8")
     make_launch(_read_json(CONFIG / "mods.json"), out_root / "start.bat")
 
 

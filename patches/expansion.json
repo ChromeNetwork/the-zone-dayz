@@ -12,5 +12,6 @@
     {"name": "Monolith-Reactor", "faction": "Mercenaries", "loadout": "MonolithLoadout", "count": 8, "behaviour": "HALT", "at": "reactor"},
     {"name": "Monolith-NWAF",    "faction": "Mercenaries", "loadout": "MonolithLoadout", "count": 8, "behaviour": "HALT", "at": "nwaf"}
   ],
-  "remove_vanilla_events": ["Ambush_Kumyrna"]
+  "remove_vanilla_events": ["Ambush_Kumyrna"],
+  "event_clear_radius": 400
 }

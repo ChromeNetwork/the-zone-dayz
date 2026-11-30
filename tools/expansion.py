@@ -40,6 +40,7 @@ def patrol_entries() -> list[dict]:
             "NumberOfAI": p["count"],
             "Behaviour": p["behaviour"],
             "Waypoints": [pos],
+            "CanSpawnInContaminatedArea": 1,   # Monolith stands inside radiation zones
         })
     return out
 
@@ -51,32 +52,61 @@ def write_snippets(out_root: pathlib.Path) -> None:
     _write_json(d / "AIPatrolSettings.Patrols.json", {"Patrols": patrol_entries()})
 
 
-def merge(mission: pathlib.Path) -> None:
-    settings = pathlib.Path(mission) / "expansion" / "settings"
-    sz_path, ai_path = settings / "SafeZoneSettings.json", settings / "AIPatrolSettings.json"
-    for p in (sz_path, ai_path):
-        if not p.is_file():
-            raise FileNotFoundError(f"{p} not found. Start the server once (first boot) so Expansion "
-                                    "creates its settings, stop it, then run merge again.")
+# Fields forced on our patrols so nothing odd is inherited from the cloned template
+# (e.g. ObjectClassName from a heli-crash patrol would make waypoints relative to wrecks).
+FORCED_PATROL_FIELDS = {
+    "ObjectClassName": "",
+    "Chance": 1.0,
+    "Persist": 0,
+    "RespawnTime": -2,                  # use the global RespawnTime at the top of the file
+    "UseRandomWaypointAsStartPoint": 0,
+    "Units": [],
+}
+OUR_ZONE_MATCH_M = 100  # existing circles this close to our centres are replaced by ours
+
+
+def _merge_safezones(sz_path: pathlib.Path) -> None:
     sz = _read_json(sz_path)
+    ours = safezone_entries()
+    centres = [(z["Center"][0], z["Center"][2]) for z in ours]
+
+    def is_ours(c: dict) -> bool:
+        x, z = c["Center"][0], c["Center"][2]
+        return any(((x - cx) ** 2 + (z - cz) ** 2) ** 0.5 < OUR_ZONE_MATCH_M for cx, cz in centres)
+
     sz["Enabled"] = 1
-    sz["CircleZones"] = safezone_entries()
+    sz["CircleZones"] = [c for c in sz.get("CircleZones", []) if not is_ours(c)] + ours
     _write_json(sz_path, sz)
 
+
+def _merge_patrols(ai_path: pathlib.Path) -> None:
     ai = _read_json(ai_path)
     ours = patrol_entries()
     our_names = {p["Name"] for p in ours}
     existing = [p for p in ai.get("Patrols", []) if p.get("Name") not in our_names]
-    template = existing[0] if existing else {}
+    positional = [p for p in existing if not p.get("ObjectClassName")]
+    template = (positional or existing or [{}])[0]
     merged = []
     for p in ours:
         entry = json.loads(json.dumps(template))
+        entry.update(FORCED_PATROL_FIELDS)
         entry.update(p)
-        if "Units" in entry:
-            entry["Units"] = []
         merged.append(entry)
     ai["Patrols"] = existing + merged
     _write_json(ai_path, ai)
+
+
+def merge(mission: pathlib.Path) -> None:
+    settings = pathlib.Path(mission) / "expansion" / "settings"
+    sz_path, ai_path = settings / "SafeZoneSettings.json", settings / "AIPatrolSettings.json"
+    if not sz_path.is_file():
+        raise FileNotFoundError(f"{sz_path} not found. Start the server once (first boot) so Expansion "
+                                "creates its settings, stop it, then run merge again.")
+    _merge_safezones(sz_path)
+    if not ai_path.is_file():
+        raise FileNotFoundError(f"{ai_path} not found (safe zones were merged). Is @DayZ-Expansion-AI loaded? "
+                                "Do a first boot with it, then run merge again.")
+    _merge_patrols(ai_path)
 
 
 if __name__ == "__main__":
