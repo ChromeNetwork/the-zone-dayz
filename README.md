@@ -12,7 +12,9 @@ python tools/build_mission.py
 ```bash
 python -m pytest
 ```
-`build/` is the server package: `serverDZ.cfg`, `start.bat`, `mpmissions/` and `expansion-snippets/`.
+`build/` is the server package: `serverDZ.cfg`, `start.bat`, `install_mods.bat`, `mpmissions/` and `expansion-snippets/`.
+
+**Hosting on your own PC:** install [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) to `C:\steamcmd`, then run `build/install_mods.bat`. It installs or updates the DayZ server (app 223350) in `C:\DayZServer`, downloads every mod that's on and has a Workshop ID, copies each one in as `@Name`, and copies their `.bikey` files into `keys\`. It needs a Steam account that owns DayZ, because anonymous login can't download DayZ mods. SteamCMD asks for your password itself, and the script never saves it. Forward UDP ports 2302–2305 on your router.
 
 ## How it's organised
 | Path | What |

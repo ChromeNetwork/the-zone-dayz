@@ -29,7 +29,9 @@ Work through these in order. Tick them off as you go.
    ```bash
    python -m pytest
    ```
-5. [ ] **Upload** `build/serverDZ.cfg`, `build/start.bat` and `build/mpmissions/` into the server folder, next to
+5. [ ] **Install the server and mods** by running `build/install_mods.bat` (needs SteamCMD in `C:\steamcmd`). Run it again any time to update.
+   Then copy `build/serverDZ.cfg`, `build/start.bat` and `build/mpmissions/` into `C:\DayZServer`.
+   *(Using a host instead?)* **Upload** `build/serverDZ.cfg`, `build/start.bat` and `build/mpmissions/` into the server folder, next to
    `DayZServer_x64.exe`. Copy every mod's `.bikey` from its `keys` folder into the server `keys/` folder.
 6. [ ] Check that `build/serverDZ.cfg` shows your `passwordAdmin`, not `CHANGE_ME`.
 

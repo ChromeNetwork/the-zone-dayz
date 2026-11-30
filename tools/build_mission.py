@@ -176,6 +176,8 @@ def package_config(out_root: pathlib.Path) -> None:
             cfg = re.sub(rf'^({key}\s*=\s*)"[^"]*";', lambda m: f'{m.group(1)}"{value}";', cfg, count=1, flags=re.M)
     (out_root / "serverDZ.cfg").write_text(cfg, encoding="utf-8")
     make_launch(_read_json(CONFIG / "mods.json"), out_root / "start.bat")
+    from tools.make_mod_installer import make_mod_installer
+    make_mod_installer(_read_json(CONFIG / "mods.json"), out_root / "install_mods.bat")
 
 
 def package_expansion(out_root: pathlib.Path) -> None:
