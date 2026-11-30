@@ -61,3 +61,11 @@ def test_build_outputs_cfg_and_launch(tmp_path):
     build(tmp_path / "out")
     assert (tmp_path / "out" / "serverDZ.cfg").read_text() == CFG.read_text()
     assert _mod_arg(tmp_path / "out" / "start.bat")[0] == "@CF"
+
+
+def test_suggested_mods_not_loaded_by_default(tmp_path):
+    make_launch(MODS, tmp_path / "start.bat")
+    loaded = _mod_arg(tmp_path / "start.bat")
+    suggested = [m["name"] for m in MODS if m.get("suggested")]
+    assert suggested and not set(suggested) & set(loaded)
+    assert all(not m["required"] for m in MODS if m.get("suggested"))

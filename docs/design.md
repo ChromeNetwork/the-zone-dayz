@@ -112,6 +112,13 @@ more fragile).
 10. XZone STALKER Mutants: bloodsuckers, pseudodogs and other mutants. It's older and comments report spawn
     problems, so test it on a private server before it goes live. Drop it if it's broken on 1.30.
 
+**Suggested extras, off by default** (copied from what other servers run; turn on with `"required": true`):
+- StalkerEmission2.0 (3745458573): real STALKER blowouts with shelter checks
+- STALKER Armor Pack (3259346686): SEVA, exoskeletons, NBC and faction armbands
+- WindstridesClothingPack: about 3M subscribers
+- FlipTransport: about 3M subscribers
+- CarCover: about 1.5M subscribers
+
 **Not added (Expansion already covers these):** Code Lock (Expansion has code locks), VanillaPlusPlusMap
 (Expansion has its own map), and TraderPlus/TraderX.
 
