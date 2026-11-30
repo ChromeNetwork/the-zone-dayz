@@ -126,8 +126,20 @@ def apply_messages(mission: pathlib.Path) -> None:
     shutil.copyfile(PATCHES / "messages.xml", mission / "db" / "messages.xml")
 
 
+def apply_events(mission: pathlib.Path) -> None:
+    """Remove vanilla event spawn points that would sit inside our safe zones."""
+    path = mission / "cfgeventspawns.xml"
+    text = path.read_text(encoding="utf-8")
+    for group in _read_json(PATCHES / "expansion.json").get("remove_vanilla_events", []):
+        pattern = rf'[ \t]*<pos [^>]*group="{re.escape(group)}"[^>]*/>[ \t]*\r?\n?'
+        if not re.search(pattern, text):
+            raise ValueError(f"expansion.json: vanilla event group {group!r} not found")
+        text = re.sub(pattern, "", text)
+    path.write_text(text, encoding="utf-8")
+
+
 # Mission patch steps, run in order. Each takes the mission folder.
-MISSION_STEPS = [apply_zones, apply_types, apply_spawns, apply_messages]
+MISSION_STEPS = [apply_zones, apply_types, apply_spawns, apply_messages, apply_events]
 CONFIG = ROOT / "config"
 
 
@@ -137,8 +149,13 @@ def package_config(out_root: pathlib.Path) -> None:
     make_launch(_read_json(CONFIG / "mods.json"), out_root / "start.bat")
 
 
+def package_expansion(out_root: pathlib.Path) -> None:
+    from tools.expansion import write_snippets
+    write_snippets(out_root)
+
+
 # Package steps, run after mission steps. Each takes the package root (out_root).
-PACKAGE_STEPS = [package_config]
+PACKAGE_STEPS = [package_config, package_expansion]
 
 
 def build(out_root: pathlib.Path = DEFAULT_OUT) -> pathlib.Path:
