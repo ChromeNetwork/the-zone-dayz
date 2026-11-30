@@ -1,0 +1,17 @@
+{
+  "_comment": "Expansion values. Expansion writes its own settings files (with m_Version) on first boot; tools/expansion.py merges these into them.",
+  "safezones": [
+    {"at": "the_bar", "radius": 300},
+    {"at": "rostok", "radius": 300}
+  ],
+  "patrols": [
+    {"name": "Bandits-Dolina",   "faction": "Raiders", "loadout": "BanditLoadout", "count": 4, "behaviour": "ROAMING", "pos": [10784.1, 93.0, 6684.4]},
+    {"name": "Bandits-Dubrovka", "faction": "Raiders", "loadout": "BanditLoadout", "count": 4, "behaviour": "ROAMING", "pos": [9779.0, 215.0, 10973.1]},
+    {"name": "Bandits-Grishino", "faction": "Raiders", "loadout": "BanditLoadout", "count": 4, "behaviour": "ROAMING", "pos": [5768.2, 274.3, 10208.0]},
+    {"name": "Bandits-Metalurg", "faction": "Raiders", "loadout": "BanditLoadout", "count": 4, "behaviour": "ROAMING", "pos": [1203.9, 218.0, 7974.5]},
+    {"name": "Monolith-Reactor", "faction": "Mercenaries", "loadout": "MonolithLoadout", "count": 8, "behaviour": "HALT", "at": "reactor"},
+    {"name": "Monolith-NWAF",    "faction": "Mercenaries", "loadout": "MonolithLoadout", "count": 8, "behaviour": "HALT", "at": "nwaf"}
+  ],
+  "remove_vanilla_events": ["Ambush_Kumyrna"],
+  "event_clear_radius": 400
+}

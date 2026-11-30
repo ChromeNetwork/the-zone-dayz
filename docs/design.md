@@ -73,7 +73,8 @@ more fragile).
 - **Radiation hot zones** (static `ContaminatedArea_Static` entries in `cfgEffectArea.json`):
   - The vanilla static zones are kept.
   - Added: the NWAF hangars, the Tisy military base, and the Elektro power station as the "reactor".
-  - Dynamic shelling zones stay on, so random fallout hits the map.
+  - The dynamic gas-zone event (`StaticContaminatedArea`) ships with `nominal 0` in vanilla 1.30, and we keep it
+    off so gas never lands on players' bases. Its spawn points near the safe zones are removed anyway.
 - **Anomaly fields:** placed with the anomaly mod near the hot zones and in a few roadside "surprise" spots.
   Artifacts spawn there.
 
@@ -93,8 +94,8 @@ more fragile).
 **Core**
 1. CF, Community Framework (1559212036)
 2. DabsFramework (an Expansion dependency)
-3. DayZ Expansion bundle: core, market/traders, safe zones, AI, quests, missions, groups, base building, map,
-   vehicles
+3. DayZ Expansion bundle: core, market/traders, safe zones, quests, missions, groups, base building, map,
+   vehicles. **Plus `@DayZ-Expansion-AI`, a separate Workshop item.**
 4. VPPAdminTools: admin tools
 
 **PvE & theme**
@@ -110,6 +111,15 @@ more fragile).
 **Optional, test first**
 10. XZone STALKER Mutants: bloodsuckers, pseudodogs and other mutants. It's older and comments report spawn
     problems, so test it on a private server before it goes live. Drop it if it's broken on 1.30.
+
+**STALKER extras (turned on by the owner):**
+11. StalkerEmission2.0 (3745458573): real blowouts with shelter checks, in the middle of play
+12. STALKER Armor Pack (3259346686): SEVA, exoskeletons, NBC and faction armbands
+
+**Suggested extras, off by default** (copied from what other servers run; turn on with `"required": true`):
+- WindstridesClothingPack: about 3M subscribers
+- FlipTransport: about 3M subscribers
+- CarCover: about 1.5M subscribers
 
 **Not added (Expansion already covers these):** Code Lock (Expansion has code locks), VanillaPlusPlusMap
 (Expansion has its own map), and TraderPlus/TraderX.

@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to config/local.json (gitignored) and fill in. Applied at build so re-uploads never reset these.",
+  "passwordAdmin": "CHANGE_ME",
+  "password": "",
+  "discord_link": "discord.gg/your-invite"
+}

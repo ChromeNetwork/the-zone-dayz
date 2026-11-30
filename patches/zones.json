@@ -1,0 +1,37 @@
+{
+  "_comment": "STALKER radiation hot zones. 'at' = key in locations.json; 'offset' = [dx, dz] metres; or 'pos' = [x, z]. pos_height/neg_height (default 50/50) cover hills and slopes; vanilla Ship-Center uses 30/3.",
+  "zones": [
+    {
+      "name": "Zone-Reactor-Core",
+      "at": "reactor",
+      "radius": 150
+    },
+    {
+      "name": "Zone-Reactor-Yard",
+      "at": "reactor",
+      "offset": [
+        120,
+        0
+      ],
+      "radius": 100
+    },
+    {
+      "name": "Zone-NWAF-Hangars",
+      "at": "nwaf",
+      "radius": 150
+    },
+    {
+      "name": "Zone-NWAF-Radar",
+      "pos": [
+        4142,
+        11764
+      ],
+      "radius": 100
+    },
+    {
+      "name": "Zone-Tisy-Base",
+      "at": "tisy",
+      "radius": 150
+    }
+  ]
+}

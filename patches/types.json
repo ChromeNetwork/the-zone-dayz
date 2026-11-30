@@ -1,0 +1,13 @@
+{
+  "_comment": "Loot changes applied to vanilla db/types.xml. 'multiply' scales nominal and min. A pattern ending in * matches a class-name prefix.",
+  "multiply": {
+    "GasMask_Filter": 2.0,
+    "GasMask": 1.5,
+    "GP5GasMask": 1.5,
+    "AirborneMask": 1.5,
+    "NBC*": 1.5,
+    "M4A1": 0.7, "AKM": 0.7, "SVD": 0.7, "VSS": 0.7, "FAL": 0.7, "AK101": 0.7,
+    "AK74": 0.7, "Aug": 0.7, "AugShort": 0.7, "ASVAL": 0.7, "FAMAS": 0.7, "Scout": 0.7
+  },
+  "set": {}
+}
