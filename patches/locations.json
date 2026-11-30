@@ -1,0 +1,7 @@
+{
+  "the_bar": {"x": 3714, "z": 5985, "label": "The Bar - Green Mountain (Land_Tower_TC2_Base, vanilla mapgrouppos.xml)"},
+  "rostok":  {"x": 8387, "z": 5988, "label": "Rostok - Kumyrna (Ambush_Kumyrna pos, vanilla cfgeventspawns.xml)"},
+  "reactor": {"x": 10382, "z": 2546, "label": "Reactor - Elektro power plant (Land_Smokestack_Big, vanilla mapgrouppos.xml)"},
+  "nwaf":    {"x": 4850, "z": 10360, "label": "NWAF hangars (Mil_Airfield_HQ / ServiceHangars, vanilla mapgrouppos.xml)"},
+  "tisy":    {"x": 1611, "z": 14074, "label": "Tisy military base (centroid of 16 Mil_ buildings, vanilla mapgrouppos.xml)"}
+}
