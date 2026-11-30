@@ -15,5 +15,10 @@
   {"name": "@WindstridesClothingPack", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - ~3M subscribers, big clothing pack for faction outfits and trader stock"},
   {"name": "@FlipTransport", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - ~3M subscribers, flip stuck vehicles. Saves admin time"},
   {"name": "@CarCover", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - ~1.5M subscribers, cover vehicles so they don't despawn"},
+  {"name": "@DNA Keycards", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - keycard-locked loot rooms/crates. Run it as STALKER 'labs' (X-18 style) at the reactor and NWAF; cards drop from Monolith"},
+  {"name": "@MortysWeapons", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - the weapon pack a 2026 PvE guide recommends; more guns for traders and Monolith. Adds download size"},
+  {"name": "@Zens Sleeping Mod", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - fatigue/sleep for survival immersion; a safe night in The Bar becomes a thing"},
+  {"name": "@gebsfish", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - better fishing, common on top PvE servers (dayzbeanslauncher live list)"},
+  {"name": "@CannabisPlus", "workshop_id": "", "required": false, "suggested": true, "verified": false, "note": "SUGGESTED - farming/crafting, in a 2026 PvE core list. Could be reflavoured as Zone herbs"},
   {"name": "@XZone STALKER Mutants", "workshop_id": "2525642572", "required": false, "verified": false, "note": "OPTIONAL - test on a private server first, drop if broken on 1.30"}
 ]
